@@ -728,3 +728,29 @@ html,body{height:auto;overflow:visible;}
   .workspace-image-preview.video-reference-preview{padding:16px;min-height:360px;}
   .video-reference-canvas{grid-template-columns:minmax(0,1fr);}
 }
+
+/* Shared studio actions; photo selectors and reference boxes stay rectangular. */
+:root{--button-radius:999px;}
+body button:not(.img-thumb):not(.video-reference-box),
+body .card-dl-btn,body .dl-all-btn,body .reset-btn,
+body .download-menu>summary,
+#workflowPanel .upload-btn,
+#workflowPanel #generateBtn,
+.ai-video-modal #aiVideoConfirmButton,
+#workflowPanel #uspChips .chip-opt,
+#workflowPanel .video-format-choice,
+#workflowPanel .video-format-choice>span{border-radius:var(--button-radius)!important;}
+#workflowPanel .workflow-choice,#workflowPanel .workflow-choice:hover,
+#workflowPanel .workflow-choice:disabled,#workflowPanel .workflow-choice:disabled:hover{
+  background:transparent!important;border:1px solid var(--ui-blue)!important;
+}
+#workflowPanel .workflow-choice .choice-text,
+#workflowPanel .workflow-choice:disabled .choice-text{color:var(--ui-blue)!important;}
+#workflowPanel .workflow-choice[aria-pressed="true"]{background:var(--ui-blue)!important;}
+#workflowPanel .workflow-choice[aria-pressed="true"] .choice-text{color:#fff!important;}
+#workflowPanel .workflow-choice:disabled,#workflowPanel .generate-btn:disabled{opacity:.48!important;}
+#workflowPanel #backgroundButton,#workflowPanel #backgroundGenerate,
+.ai-video-modal #aiVideoConfirmButton{
+  background:var(--ui-blue)!important;border:1px solid var(--ui-blue)!important;color:#fff!important;
+}
+#workflowPanel .hint[role="alert"]{display:block!important;}

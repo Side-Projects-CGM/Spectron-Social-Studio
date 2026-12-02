@@ -172,7 +172,7 @@ function setAIVideoLoading(loading,mode='video'){
   aiVideoRestoring=loading&&mode==='restore';
   window.aiVideoReferences?.setBusy(loading);
   const btn=aiVideoEl('generateAIVideoBtn');
-  if(btn){btn.disabled=loading;btn.textContent=loading?(aiVideoRestoring?'Vorige video laden…':'Video wordt gegenereerd...'):'Genereer mijn video';}
+  if(btn){btn.disabled=loading;btn.textContent=loading?(aiVideoRestoring?'Vorige video laden…':'Video wordt gegenereerd...'):'Maak een film';}
   setAdGenerationState(loading,mode);
   if(loading){
     aiVideoEl('outputMeta').textContent=aiVideoRestoring?'AI-video — vorige video laden':'AI-video — bezig';
@@ -255,7 +255,7 @@ async function showAIVideoPreview(operation){
     <p id="aiVideoPreviewError" class="error-box" role="alert" hidden></p><p class="ai-video-title">AI-video</p>
     <div class="button-row">
       <a id="aiVideoDownload" class="card-dl-btn" href="${aiVideoUrl}" download="spectron-ai-video.mp4">MP4 downloaden</a>
-      <button type="button" id="aiVideoAgain" class="card-dl-btn">Opnieuw genereren (nieuwe betaalde aanvraag)</button>
+      <button type="button" id="aiVideoAgain" class="card-dl-btn">Opnieuw maken</button>
       <button type="button" class="card-dl-btn" onclick="resumeAIVideo()">Voorbeeld opnieuw laden</button>
     </div></div>`;
   const video=aiVideoEl('aiVideoPreview');
@@ -326,8 +326,8 @@ async function pollAIVideo(operation){
 }
 let aiVideoConfirmPending=false;
 let aiVideoConfirmPreviousFocus=null;
-function closeAIVideoConfirm(confirmed){const modal=aiVideoEl('aiVideoConfirmModal');const confirmButton=aiVideoEl('aiVideoConfirmButton');if(modal)modal.hidden=true;if(confirmButton&&!confirmed){confirmButton.disabled=false;confirmButton.textContent='Video genereren';}const previous=aiVideoConfirmPreviousFocus;aiVideoConfirmPreviousFocus=null;aiVideoConfirmPending=false;previous?.focus?.();if(window.__aiVideoConfirmResolve){const resolve=window.__aiVideoConfirmResolve;window.__aiVideoConfirmResolve=null;resolve(confirmed);}}
-function requestAIVideoConfirmation(){if(aiVideoConfirmPending)return Promise.resolve(false);const modal=aiVideoEl('aiVideoConfirmModal');const confirmButton=aiVideoEl('aiVideoConfirmButton');const cancelButton=aiVideoEl('aiVideoCancelButton');if(!modal||!confirmButton||!cancelButton)return Promise.resolve(false);const warning=aiVideoEl('aiVideoRetryWarning');if(warning)warning.hidden=!aiVideoMayHaveStarted;aiVideoConfirmPending=true;aiVideoConfirmPreviousFocus=document.activeElement;modal.hidden=false;confirmButton.disabled=false;confirmButton.textContent='Video genereren';confirmButton.focus();return new Promise(resolve=>{window.__aiVideoConfirmResolve=resolve;confirmButton.onclick=()=>{confirmButton.disabled=true;confirmButton.textContent='Video wordt gestart...';closeAIVideoConfirm(true);};cancelButton.onclick=()=>closeAIVideoConfirm(false);modal.onclick=event=>{if(event.target===modal)closeAIVideoConfirm(false);};});}
+function closeAIVideoConfirm(confirmed){const modal=aiVideoEl('aiVideoConfirmModal');const confirmButton=aiVideoEl('aiVideoConfirmButton');if(modal)modal.hidden=true;if(confirmButton&&!confirmed){confirmButton.disabled=false;confirmButton.textContent='Maak een film';}const previous=aiVideoConfirmPreviousFocus;aiVideoConfirmPreviousFocus=null;aiVideoConfirmPending=false;previous?.focus?.();if(window.__aiVideoConfirmResolve){const resolve=window.__aiVideoConfirmResolve;window.__aiVideoConfirmResolve=null;resolve(confirmed);}}
+function requestAIVideoConfirmation(){if(aiVideoConfirmPending)return Promise.resolve(false);const modal=aiVideoEl('aiVideoConfirmModal');const confirmButton=aiVideoEl('aiVideoConfirmButton');const cancelButton=aiVideoEl('aiVideoCancelButton');if(!modal||!confirmButton||!cancelButton)return Promise.resolve(false);const warning=aiVideoEl('aiVideoRetryWarning');if(warning)warning.hidden=!aiVideoMayHaveStarted;aiVideoConfirmPending=true;aiVideoConfirmPreviousFocus=document.activeElement;modal.hidden=false;confirmButton.disabled=false;confirmButton.textContent='Maak een film';confirmButton.focus();return new Promise(resolve=>{window.__aiVideoConfirmResolve=resolve;confirmButton.onclick=()=>{confirmButton.disabled=true;confirmButton.textContent='Video wordt gestart...';closeAIVideoConfirm(true);};cancelButton.onclick=()=>closeAIVideoConfirm(false);modal.onclick=event=>{if(event.target===modal)closeAIVideoConfirm(false);};});}
 window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!aiVideoEl('aiVideoConfirmModal')?.hidden)closeAIVideoConfirm(false);});
 /** @param {boolean} newRequest Require a separate confirmation instead of resuming. */
 async function generateAIVideo(newRequest=false){

@@ -16,7 +16,7 @@ function session(progress){
  return {el,context,run:()=>vm.runInContext('generateAds()',context),respond:response=>settle(response),requests:()=>requests,renders:()=>renders};
 }
 const success={ok:true,json:async()=>({candidates:[{content:{parts:[{text:JSON.stringify({variants:[{headline:'New'}]})}]}}]})};
-function restored(s){assert.equal(s.el('generateBtn').disabled,false);assert.match(s.el('generateBtn').innerHTML,/Genereer advertentie/);assert.equal(s.el('resultsArea').attributes['aria-busy'],'false');assert.doesNotMatch(s.el('resultsArea').innerHTML,/role="progressbar"|Generating your advertisements/);}
+function restored(s){assert.equal(s.el('generateBtn').disabled,false);assert.match(s.el('generateBtn').innerHTML,/Maak een advertentie/);assert.equal(s.el('resultsArea').attributes['aria-busy'],'false');assert.doesNotMatch(s.el('resultsArea').innerHTML,/role="progressbar"|Generating your advertisements/);}
 (async()=>{
  let s=session(),pending=s.run();
  assert.match(s.el('resultsArea').innerHTML,/role="progressbar"/);

@@ -24,7 +24,7 @@ test('video confirmation, recovery and pending state are Dutch without a generat
   vm.runInContext(fs.readFileSync('ai-video.js', 'utf8'), context);
   assert.equal(vm.runInContext('DEFAULT_AI_VIDEO_PROMPT', context), "Maak een vrolijke, professionele reclamevideo van acht seconden voor sociale media. Het product uit de foto is de ster: behoud het exacte uiterlijk, de kleuren, het merk en de verhoudingen, en houd het de hele video duidelijk en scherp in beeld. Laat het product op een speelse, natuurlijke manier bewegen of gebruiken, met een vloeiende filmische camerabeweging. Voeg passende vrolijke achtergrondmuziek en geluidseffecten toe. Als er een persoon spreekt, spreekt die duidelijk Nederlands. Voeg geen tekst of logo's toe.");
   const confirmed = context.requestAIVideoConfirmation();
-  assert.equal(elements.aiVideoConfirmButton.textContent, 'Video genereren');
+  assert.equal(elements.aiVideoConfirmButton.textContent, 'Maak een film');
   elements.aiVideoCancelButton.onclick();
   assert.equal(await confirmed, false);
   assert.equal(reads, 0);
