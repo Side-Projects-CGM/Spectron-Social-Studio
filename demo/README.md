@@ -19,9 +19,9 @@ The runner builds the shared Studio automatically and binds to loopback only.
 
 1. Log in. Check that the customer name, image gallery and video prompt are empty.
 2. Upload a JPG/PNG/WebP using **Foto uploaden**.
-3. Choose **Advertentie maken**, optionally enter customer details, then **Genereer advertentie**.
+3. Choose **Advertentie**, optionally enter customer details, then **Maak een advertentie**.
 4. Mock mode returns clearly labelled example copy, not a Google response.
-5. Choose **AI-achtergrond**, enter a description, then **Genereren**. Mock mode returns a tiny synthetic image to exercise acceptance/storage/reset, not a realistic background edit.
+5. Choose **Verander achtergrond**, enter a description, then **Maak AI-achtergrond**. Mock mode returns a tiny synthetic image to exercise acceptance/storage/reset, not a realistic background edit.
 6. Save an ad with **Opslaan**, refresh, and check the saved count.
 7. Click **Reset demo** → **Annuleren**: data should remain.
 8. Click **Reset demo** → **Reset demo**: wait for the empty workspace and success message.

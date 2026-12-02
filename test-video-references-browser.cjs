@@ -123,7 +123,8 @@ async function run(browser, baseUrl, {demo=false, artifacts}={}) {
       assert.equal(await studio.locator('#resultsArea').innerHTML(),ad);assert.equal(textRequests,1);
       await studio.locator('#workflowBack').click();await studio.locator('#chooseVideo').click();
       await studio.locator('#aiVideoPrompt').fill(defaultPrompt||'Een lokale mock video.');
-      await studio.locator('input[name="studioVideoFormat"][value="16:9"]').check();
+      await studio.locator('.video-format-choice:has(input[value="16:9"])').click();
+      assert.equal(await studio.locator('input[name="studioVideoFormat"][value="16:9"]').isChecked(),true);
       await studio.locator('#generateAIVideoBtn').click();await studio.locator('#aiVideoCancelButton').click();
       assert.equal(requests.length,0,'Cancel sends no paid request');
       await studio.locator('#generateAIVideoBtn').click();await studio.locator('#aiVideoConfirmButton').click();

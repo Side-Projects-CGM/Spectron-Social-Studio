@@ -1504,11 +1504,11 @@ body,.masthead{background:var(--brand-white);color:var(--brand-dark-blue);}
           <span class="icon" aria-hidden="true">&#8679;</span> Foto uploaden
           <input type="file" id="uploadInput" accept="image/*">
         </label>
-        <button type="button" class="upload-btn" id="backgroundButton" onclick="openBackground()" hidden>AI-achtergrond</button>
+        <button type="button" class="upload-btn" id="backgroundButton" onclick="openBackground()" hidden>Verander achtergrond</button>
         <div id="backgroundPanel" hidden style="margin-top:12px;">
           <label for="backgroundDescription">Beschrijf de gewenste achtergrond</label>
           <input type="text" id="backgroundDescription" maxlength="1000" placeholder="Besneeuwd landschap, zonnig strand, modern kantoor, regenachtige stad">
-          <button type="button" class="upload-btn" id="backgroundGenerate" onclick="generateBackground()">Genereren</button>
+          <button type="button" class="upload-btn" id="backgroundGenerate" onclick="generateBackground()">Maak AI-achtergrond</button>
           <p id="backgroundStatus" role="status" aria-live="polite"></p>
           <p id="backgroundError" role="alert" style="color:var(--brand-error);"></p>
           <img id="backgroundPreview" alt="Voorbeeld van de gegenereerde achtergrond" hidden style="max-width:100%;max-height:320px;object-fit:contain;">
@@ -1525,8 +1525,8 @@ body,.masthead{background:var(--brand-white);color:var(--brand-dark-blue);}
         </label>
       </section>
       <nav id="workflowChooser" class="workflow-chooser" aria-label="Kies wat je met je foto wilt maken">
-        <button type="button" disabled class="workflow-choice" id="chooseAdvertisement" onclick="showStudioWorkflow('advertisement')"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></span><span class="choice-text">Advertentie maken</span></button>
-        <button type="button" disabled class="workflow-choice" id="chooseVideo" onclick="showStudioWorkflow('video')"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span class="choice-text">Video maken</span></button>
+        <button type="button" disabled class="workflow-choice" id="chooseAdvertisement" onclick="showStudioWorkflow('advertisement')"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></span><span class="choice-text">Advertentie</span></button>
+        <button type="button" disabled class="workflow-choice" id="chooseVideo" onclick="showStudioWorkflow('video')"><span class="choice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span class="choice-text">Sociale video</span></button>
 
       </nav>
       <section id="advertisementFields" class="workflow-fields" hidden aria-label="Instellingen voor sociale advertenties">
@@ -1569,7 +1569,7 @@ body,.masthead{background:var(--brand-white);color:var(--brand-dark-blue);}
         <div id="videoOptions" hidden aria-hidden="true"><select id="videoDuration"><option value="3">3 seconden</option><option value="4" selected>4 seconden</option><option value="5">5 seconden</option></select><select id="videoMotion"><option value="zoom-in" selected>Langzaam inzoomen</option><option value="zoom-out">Langzaam uitzoomen</option><option value="pan-right">Van links naar rechts</option><option value="pan-left">Van rechts naar links</option></select></div>
       </div>
       <input type="hidden" id="variantCount" value="4">
-      <div class="field workflow-primary-action"><button class="generate-btn" id="generateBtn" onclick="generateAds()">Genereer advertentie <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
+      <div class="field workflow-primary-action"><button class="generate-btn" id="generateBtn" onclick="generateAds()">Maak een advertentie <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
       </section>
       <section id="videoFields" class="workflow-fields" hidden aria-label="Instellingen voor sociale video">
         <div class="field video-step">
@@ -1583,7 +1583,7 @@ body,.masthead{background:var(--brand-white);color:var(--brand-dark-blue);}
               <p id="aiVideoReferenceCount" class="video-reference-help" aria-live="polite">0 van 3 referentiefoto's</p>
               <div id="aiVideoReferenceList" class="video-reference-list"></div>
               <input type="file" id="aiVideoReferenceInput" accept="image/jpeg,image/png,image/webp" hidden>
-              <p class="video-reference-help">Maximaal 3 foto's van hetzelfde product, samen 10 MiB. De geselecteerde productfoto telt mee. De volledige foto's worden als referentie gebruikt, niet als beginbeeld.</p>
+              <p class="video-reference-help">Max. 3 foto’s van hetzelfde product · samen 10 MiB.</p>
               <p id="aiVideoReferenceError" class="video-reference-error" role="alert" hidden></p>
             </div>
             <label class="title" for="aiVideoPrompt">Omschrijf je video</label>
@@ -1597,8 +1597,8 @@ body,.masthead{background:var(--brand-white);color:var(--brand-dark-blue);}
             </fieldset>
             <label for="aiVideoAspect" class="visually-hidden">Beeldverhouding</label>
             <select id="aiVideoAspect" class="visually-hidden" aria-hidden="true" tabindex="-1"><option value="9:16" selected>Staand 9:16</option><option value="16:9">Liggend 16:9</option></select>
-            <p id="aiVideoSquareHint" class="hint" hidden>Google AI-video maakt geen vierkante video. Kies 16:9 of 9:16.</p>
-            <button type="button" class="generate-btn" id="generateAIVideoBtn" onclick="generateAIVideo(true)">Genereer mijn video</button>
+            <p id="aiVideoSquareHint" class="hint" hidden>Kies 16:9 of 9:16 voor video.</p>
+            <button type="button" class="generate-btn" id="generateAIVideoBtn" onclick="generateAIVideo(true)">Maak een film</button>
             <button type="button" class="card-dl-btn" id="aiVideoPreviousButton" onclick="openPreviousAIVideo()" hidden>Vorige video bekijken</button>
             <p id="aiVideoNoImage" class="hint" role="alert" hidden>Selecteer eerst een merkbeeld.</p>
           </div>
@@ -2559,7 +2559,7 @@ function setAdGenerationState(generating, mode='ad'){
   btn.disabled = generating;
   btn.setAttribute('aria-busy', String(generating));
   resultsArea.setAttribute('aria-busy', String(generating));
-  btn.innerHTML = generating ? 'Bezig met genereren...' : 'Genereer advertentie <span class="arrow" aria-hidden="true">&rarr;</span>';
+  btn.innerHTML = generating ? 'Bezig met genereren...' : 'Maak een advertentie <span class="arrow" aria-hidden="true">&rarr;</span>';
   if(generating){
     document.getElementById('workspaceImagePreview').hidden = true;
     document.getElementById('workspaceCanvas').style.background = '';
@@ -2901,14 +2901,14 @@ showWorkflowChooser();
 
 <div id="aiVideoConfirmModal" class="ai-video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="aiVideoConfirmTitle">
   <div class="ai-video-modal-card" role="document">
-    <h2 id="aiVideoConfirmTitle">AI-video genereren?</h2>
+    <h2 id="aiVideoConfirmTitle">Film maken?</h2>
     <p>Je maakt een video van 8 seconden met muziek en geluid.</p>
-    <p class="ai-video-modal-secondary">Pas de prompt aan om je eigen scène te beschrijven.</p>
-    <p class="ai-video-modal-secondary">Tip: zet gesproken woorden tussen aanhalingstekens, bijvoorbeeld: Sinterklaas zegt: "..."</p>
-    <p class="ai-video-modal-secondary">Elke video kost geld of credits. Begin met een duidelijke prompt.</p>
+
+
+    <p class="ai-video-modal-secondary">Deze aanvraag kan geld of credits kosten.</p>
     <p id="aiVideoRetryWarning" class="ai-video-modal-secondary" hidden>De vorige videoaanvraag is mogelijk al gestart. Opnieuw starten kan een extra betaalde video opleveren.</p>
     <div class="ai-video-modal-actions">
-      <button type="button" id="aiVideoConfirmButton" class="generate-btn">Video genereren</button>
+      <button type="button" id="aiVideoConfirmButton" class="generate-btn">Maak een film</button>
       <button type="button" id="aiVideoCancelButton" class="card-dl-btn">Annuleren</button>
     </div>
   </div>

@@ -1,5 +1,7 @@
 # Spectron Social Studio
 
+UI follow-up: consistent pill-shaped actions, concise Dutch labels and quieter secondary actions, retaining the existing Oomagent-blue interface. See [UI simplification](docs/UI-SIMPLIFICATION.md).
+
 An ad text generator for Spectron, powered by Google Gemini AI. Choose a brand, platform, and tone to create Dutch advertising text and previews. You can edit the text, adjust images, and download the results.
 
 ## Run it locally
@@ -56,7 +58,7 @@ This runs the page and its Netlify function using your local `.env`. The `--offl
 
 Leave PowerShell running and open **http://localhost:8888** in your browser. Use this address instead of double-clicking the HTML file.
 
-Choose your options and click **Genereer advertentie**. A shared blue circular loader counts from 0% to 100% over two seconds. Fast results wait for the animation; slow results keep **Even geduld…** visible at 100% until ready. If AI generation fails, the existing local template fallback is shown after the same loader, labelled **offline modus**. An error appears only if the fallback also fails. Check your API key and internet connection if offline mode appears.
+Choose your options and click **Maak een advertentie**. A shared blue circular loader counts from 0% to 100% over two seconds. Fast results wait for the animation; slow results keep **Even geduld…** visible at 100% until ready. If AI generation fails, the existing local template fallback is shown after the same loader, labelled **offline modus**. An error appears only if the fallback also fails. Check your API key and internet connection if offline mode appears.
 
 Video uses the same loader after paid confirmation, with explicitly estimated progress capped below 95%. It reaches 100% only after the MP4 has downloaded and the browser has decoded a frame. See [progress loader notes](docs/PROGRESS-LOADER.md) for styling variables and mocked tests.
 
@@ -146,7 +148,7 @@ This updates the live site. Open the production URL printed in the terminal and 
 ## AI Background
 
 Select a gallery image or upload a PNG, JPEG, or WebP (up to 3 MB), then click
-**AI Background**. Describe the background and click **Generate**. Review the
+**Verander achtergrond**. Describe the background and click **Maak AI-achtergrond**. Review the
 preview, choose **Afbeelding gebruiken**, **Opnieuw genereren**, or **Terug naar origineel**.
 Regeneration always starts from the original image. Gemini is instructed to preserve
 the subject, but review fine details before accepting. Accepted images use the existing
